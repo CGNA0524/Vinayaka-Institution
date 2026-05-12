@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vinayaka Institution – Educate • Empower • Excel</title>
+<script>
+  window.API_BASE_URL = window.API_BASE_URL || '';
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A84C;
+  --gold-light:#E8C96A;
+  --gold-dark:#8B6914;
+  --black:#060608;
+  --black2:#0e0f14;
+  --cream:#F5EDD7;
+  --cream2:#EAD9B0;
+  --white:#fff;
+  --text-muted:#b0a080;
+  --section-bg:#09090d;
+  --card-bg:#111118;
+  --border:#2a2510;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Raleway',sans-serif;background:var(--black);color:var(--cream);overflow-x:hidden}
+
+/* -------- NAVBAR -------- */
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(6,6,8,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,.18);transition:all .3s}
+.nav-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.9rem 2rem}
+.nav-logo{display:flex;align-items:center;gap:.7rem}
+.nav-logo-icon{width:44px;height:44px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold)}
+.nav-logo-text{font-family:'Cinzel',serif;font-size:1rem;letter-spacing:.12em;color:var(--gold)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--cream2);text-decoration:none;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;transition:color .3s;font-weight:500}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--black);padding:.55rem 1.4rem;border-radius:2px;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;text-decoration:none;transition:all .3s}
+.nav-cta:hover{background:linear-gradient(135deg,var(--gold-light),var(--gold));transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.3rem}
+.hamburger span{display:block;width:24px;height:2px;background:var(--gold);transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;width:100%;background:rgba(6,6,8,.98);border-bottom:1px solid rgba(201,168,76,.2);padding:1.5rem 2rem;z-index:999}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;color:var(--cream2);text-decoration:none;padding:.75rem 0;font-size:.9rem;letter-spacing:.1em;border-bottom:1px solid rgba(201,168,76,.08)}
+.mobile-menu a:hover{color:var(--gold)}
+
+/* -------- HERO -------- */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:var(--black)}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(201,168,76,.08) 0%,transparent 70%);pointer-events:none}
+.hero-lines{position:absolute;inset:0;pointer-events:none}
+.hero-lines::before,.hero-lines::after{content:'';position:absolute;border:1px solid rgba(201,168,76,.06)}
+.hero-lines::before{top:8%;left:4%;right:4%;bottom:8%;border-radius:2px}
+.hero-lines::after{top:10%;left:6%;right:6%;bottom:10%;border-radius:2px}
+.hero-content{text-align:center;z-index:2;padding:2rem;max-width:900px;animation:fadeUp .9s ease forwards}
+.hero-mantra{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);letter-spacing:.4em;text-transform:uppercase;margin-bottom:1.5rem;opacity:.8}
+.hero-logo-ring{width:120px;height:120px;border:2px solid var(--gold);border-radius:50%;margin:0 auto 2rem;display:flex;align-items:center;justify-content:center;position:relative}
+.hero-logo-ring::before{content:'';position:absolute;inset:-8px;border:1px solid rgba(201,168,76,.3);border-radius:50%}
+.hero-v{font-family:'Cinzel',serif;font-size:4rem;color:var(--gold);line-height:1}
+.hero-title{font-family:'Cinzel',serif;font-size:clamp(2.5rem,7vw,5.5rem);font-weight:600;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;line-height:1.1;margin-bottom:.5rem}
+.hero-sub{font-family:'Cinzel',serif;font-size:clamp(.8rem,2vw,1.1rem);letter-spacing:.5em;color:var(--cream2);text-transform:uppercase;margin-bottom:.8rem;font-weight:400}
+.hero-tagline{font-family:'Raleway',sans-serif;font-size:clamp(.85rem,2vw,1rem);letter-spacing:.25em;color:var(--gold);text-transform:uppercase;margin-bottom:.5rem}
+.hero-hindi{font-size:clamp(1rem,2.5vw,1.3rem);color:var(--cream2);margin-bottom:2.5rem;font-style:italic;opacity:.85}
+.hero-dots{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-bottom:2.5rem}
+.hero-dots span{width:40px;height:1px;background:rgba(201,168,76,.4)}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--black);padding:.85rem 2.5rem;border-radius:2px;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;text-decoration:none;transition:all .3s;display:inline-block}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,168,76,.25)}
+.btn-outline{border:1px solid var(--gold);color:var(--gold);padding:.85rem 2.5rem;border-radius:2px;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;text-decoration:none;transition:all .3s;display:inline-block}
+.btn-outline:hover{background:rgba(201,168,76,.08);transform:translateY(-2px)}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;opacity:.5;animation:bounce 2s infinite}
+.scroll-hint span{font-size:.65rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.scroll-arrow{width:16px;height:16px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:rotate(45deg)}
+
+/* -------- NOTICE BAND -------- */
+.notice-band{background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-dark));padding:.55rem 0;overflow:hidden}
+.notice-track{display:flex;gap:4rem;animation:ticker 25s linear infinite;white-space:nowrap}
+.notice-track span{font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.15em;color:var(--black);font-weight:600}
+
+/* -------- SECTION COMMON -------- */
+section{padding:6rem 2rem}
+.sec-inner{max-width:1200px;margin:auto}
+.sec-label{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.45em;color:var(--gold);text-transform:uppercase;margin-bottom:.8rem;display:block}
+.sec-title{font-family:'Cinzel',serif;font-size:clamp(1.8rem,4vw,3rem);color:var(--cream);font-weight:500;line-height:1.2;margin-bottom:1rem}
+.sec-title span{color:var(--gold)}
+.divider{display:flex;align-items:center;gap:.8rem;margin-bottom:2.5rem}
+.divider-line{flex:1;height:1px;background:rgba(201,168,76,.2)}
+.divider-diamond{width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+
+/* -------- STATS BAR -------- */
+.stats-bar{background:var(--card-bg);border-top:1px solid rgba(201,168,76,.15);border-bottom:1px solid rgba(201,168,76,.15);padding:3rem 2rem}
+.stats-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2rem;text-align:center}
+.stat-num{font-family:'Cinzel',serif;font-size:2.8rem;color:var(--gold);font-weight:700;display:block;line-height:1}
+.stat-label{font-size:.8rem;letter-spacing:.15em;color:var(--text-muted);text-transform:uppercase;margin-top:.5rem;display:block}
+.stat-item{border-right:1px solid rgba(201,168,76,.12)}
+.stat-item:last-child{border-right:none}
+
+/* -------- ABOUT -------- */
+#about{background:var(--section-bg)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-badge{display:inline-flex;align-items:center;gap:.6rem;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.25);padding:.5rem 1.2rem;border-radius:2px;margin-bottom:1.5rem}
+.about-badge-text{font-size:.75rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.about-body{font-size:1rem;line-height:1.9;color:var(--text-muted);margin-bottom:1.5rem}
+.about-pillars{display:flex;flex-direction:column;gap:1rem}
+.pillar{display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.2rem;background:var(--card-bg);border:1px solid rgba(201,168,76,.12);border-left:3px solid var(--gold);border-radius:2px}
+.pillar-icon{font-size:1.4rem;min-width:1.4rem}
+.pillar-text h4{font-family:'Cinzel',serif;font-size:.85rem;color:var(--cream);letter-spacing:.08em;margin-bottom:.3rem}
+.pillar-text p{font-size:.8rem;color:var(--text-muted);line-height:1.6}
+.about-card{background:var(--card-bg);border:1px solid rgba(201,168,76,.2);padding:3rem;border-radius:2px;text-align:center;position:relative;overflow:hidden}
+.about-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.about-since{font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.3em;color:var(--gold);margin-bottom:.5rem;display:block}
+.about-years{font-family:'Cinzel',serif;font-size:5rem;color:var(--gold);line-height:1;display:block}
+.about-years-sub{font-size:.8rem;color:var(--text-muted);letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:2rem}
+.cert-logos{display:flex;flex-direction:column;gap:.8rem;margin-top:2rem}
+.cert-row{display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;background:rgba(255,255,255,.04);border-radius:2px}
+.cert-name{font-size:.8rem;color:var(--cream2);letter-spacing:.08em}
+.cert-badge{font-size:.65rem;color:var(--gold);letter-spacing:.1em;margin-left:auto;opacity:.8}
+
+/* -------- COURSES -------- */
+#courses{background:var(--black)}
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.course-card{background:var(--card-bg);border:1px solid rgba(201,168,76,.15);border-radius:2px;overflow:hidden;transition:all .35s;cursor:default}
+.course-card:hover{transform:translateY(-4px);border-color:rgba(201,168,76,.45);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.course-header{padding:2rem;border-bottom:1px solid rgba(201,168,76,.1);position:relative}
+.course-header::after{content:'';position:absolute;bottom:0;left:2rem;right:2rem;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.course-icon{font-size:2.2rem;margin-bottom:1rem;display:block}
+.course-name{font-family:'Cinzel',serif;font-size:1.1rem;color:var(--cream);margin-bottom:.4rem;font-weight:500}
+.course-grade{font-size:.78rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.course-body{padding:1.5rem 2rem}
+.course-boards{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem}
+.board-tag{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);color:var(--gold);font-size:.7rem;padding:.25rem .7rem;letter-spacing:.1em;border-radius:2px}
+.course-subjects{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.course-subjects li{font-size:.82rem;color:var(--text-muted);display:flex;align-items:center;gap:.5rem}
+.course-subjects li::before{content:'◆';color:var(--gold);font-size:.45rem}
+
+/* -------- FEATURES -------- */
+#features{background:var(--section-bg)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.feat-card{background:var(--card-bg);border:1px solid rgba(201,168,76,.12);border-radius:2px;padding:2rem;text-align:center;transition:all .35s}
+.feat-card:hover{border-color:rgba(201,168,76,.4);background:rgba(201,168,76,.04)}
+.feat-icon{font-size:2.5rem;margin-bottom:1.2rem;display:block}
+.feat-title{font-family:'Cinzel',serif;font-size:.95rem;color:var(--cream);margin-bottom:.7rem;letter-spacing:.06em}
+.feat-desc{font-size:.82rem;color:var(--text-muted);line-height:1.7}
+
+/* -------- CERTIFICATIONS -------- */
+#certifications{background:var(--black)}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;margin-top:3rem}
+.cert-card{background:var(--card-bg);border:1px solid rgba(201,168,76,.18);border-radius:2px;padding:2.5rem;text-align:center;position:relative;overflow:hidden}
+.cert-card::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(201,168,76,.06) 0%,transparent 70%)}
+.cert-logo-text{font-family:'Cinzel',serif;font-size:2.2rem;margin-bottom:.5rem}
+.cert-org{font-family:'Cinzel',serif;font-size:1.3rem;color:var(--cream);margin-bottom:.4rem;font-weight:500}
+.cert-title{font-size:.78rem;color:var(--gold);letter-spacing:.2em;text-transform:uppercase}
+
+/* -------- RESULTS -------- */
+#results{background:var(--section-bg)}
+.results-hero{background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(201,168,76,.04));border:1px solid rgba(201,168,76,.25);border-radius:2px;padding:3rem;text-align:center;margin-bottom:3rem;position:relative;overflow:hidden}
+.results-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.results-big{font-family:'Cinzel',serif;font-size:clamp(3rem,8vw,6rem);color:var(--gold);font-weight:700;line-height:1;display:block}
+.results-label{font-family:'Raleway',sans-serif;font-size:1rem;letter-spacing:.25em;color:var(--cream2);text-transform:uppercase;margin-top:.5rem;display:block}
+.results-sub{font-size:.82rem;color:var(--text-muted);margin-top:.5rem}
+.table-section{background:var(--card-bg);border:1px solid rgba(201,168,76,.15);border-radius:2px;overflow:hidden}
+.table-header{padding:1.5rem 2rem;border-bottom:1px solid rgba(201,168,76,.12);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.table-title{font-family:'Cinzel',serif;font-size:1rem;color:var(--cream);letter-spacing:.08em}
+.table-search{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.15);color:var(--cream);padding:.5rem 1rem;border-radius:2px;font-size:.82rem;font-family:'Raleway',sans-serif;outline:none;width:200px}
+.table-search:focus{border-color:rgba(201,168,76,.4)}
+.table-search::placeholder{color:var(--text-muted)}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+thead{background:rgba(201,168,76,.08)}
+th{padding:1rem 1.5rem;text-align:left;font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.15em;color:var(--gold);font-weight:500;border-bottom:1px solid rgba(201,168,76,.12)}
+td{padding:.9rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.04);color:var(--cream2)}
+tr:hover td{background:rgba(201,168,76,.04)}
+.badge{display:inline-block;padding:.25rem .75rem;border-radius:2px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.badge-gold{background:rgba(201,168,76,.15);color:var(--gold);border:1px solid rgba(201,168,76,.3)}
+.badge-green{background:rgba(40,180,100,.1);color:#60d890;border:1px solid rgba(40,180,100,.25)}
+.badge-blue{background:rgba(60,130,220,.1);color:#78b4f8;border:1px solid rgba(60,130,220,.25)}
+.table-footer{padding:1rem 1.5rem;border-top:1px solid rgba(201,168,76,.08);color:var(--text-muted);font-size:.78rem;text-align:right}
+
+/* -------- ADMISSIONS -------- */
+#admissions{background:var(--black)}
+.admissions-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.admission-form{background:var(--card-bg);border:1px solid rgba(201,168,76,.2);border-radius:2px;padding:2.5rem;position:relative;overflow:hidden}
+.admission-form::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.form-row{margin-bottom:1.2rem}
+.form-label{display:block;font-size:.75rem;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;margin-bottom:.5rem}
+.form-input{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.15);color:var(--cream);padding:.75rem 1rem;border-radius:2px;font-family:'Raleway',sans-serif;font-size:.88rem;outline:none;transition:border .3s}
+.form-input:focus{border-color:rgba(201,168,76,.45)}
+.form-input::placeholder{color:var(--text-muted)}
+select.form-input option{background:var(--card-bg);color:var(--cream)}
+.form-btn{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--black);border:none;padding:1rem;font-family:'Cinzel',serif;font-size:.88rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;cursor:pointer;border-radius:2px;transition:all .3s;margin-top:.5rem}
+.form-btn:hover{opacity:.9;transform:translateY(-1px)}
+.contact-info{display:flex;flex-direction:column;gap:2rem}
+.info-item{display:flex;gap:1.2rem;align-items:flex-start}
+.info-icon{width:44px;height:44px;border:1px solid rgba(201,168,76,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.info-content h4{font-family:'Cinzel',serif;font-size:.85rem;color:var(--gold);letter-spacing:.1em;margin-bottom:.4rem}
+.info-content p{font-size:.88rem;color:var(--cream2);line-height:1.6}
+.info-content a{color:var(--gold);text-decoration:none}
+.open-badge{display:inline-flex;align-items:center;gap:.6rem;background:rgba(201,168,76,.12);border:2px solid var(--gold);color:var(--gold);padding:1rem 2rem;border-radius:2px;font-family:'Cinzel',serif;font-size:1.4rem;letter-spacing:.2em;text-transform:uppercase;margin-top:1.5rem;position:relative;overflow:hidden}
+.open-badge::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(201,168,76,.1),transparent);animation:shine 2.5s infinite}
+.limited{display:block;font-size:.65rem;letter-spacing:.2em;color:var(--text-muted);margin-top:.3rem}
+
+/* -------- FOOTER -------- */
+footer{background:var(--card-bg);border-top:1px solid rgba(201,168,76,.15);padding:3rem 2rem 1.5rem}
+.footer-inner{max-width:1200px;margin:auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem}
+.footer-brand h3{font-family:'Cinzel',serif;font-size:1.4rem;color:var(--gold);letter-spacing:.15em;margin-bottom:.4rem}
+.footer-brand p{font-size:.8rem;color:var(--text-muted);line-height:1.7;margin-top:.8rem}
+.footer-col h4{font-family:'Cinzel',serif;font-size:.8rem;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin-bottom:1.2rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-col ul a{color:var(--text-muted);text-decoration:none;font-size:.82rem;transition:color .3s}
+.footer-col ul a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(201,168,76,.08);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.footer-bottom p{font-size:.75rem;color:var(--text-muted)}
+.footer-mottos{font-size:.75rem;color:var(--gold);letter-spacing:.15em}
+.footer-tagline{font-family:'Cinzel',serif;font-size:.72rem;color:var(--text-muted);letter-spacing:.2em;margin-top:.3rem;opacity:.7}
+
+/* -------- WHATSAPP FLOAT -------- */
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:900;background:linear-gradient(145deg,#25D366,#1fb857);color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 8px 22px rgba(37,211,102,.35),0 0 0 1px rgba(255,255,255,.08) inset;transition:transform .3s,box-shadow .3s}
+.wa-float svg{width:34px;height:34px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}
+.wa-float:hover{transform:scale(1.1)}
+
+/* -------- ANIMATIONS -------- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes shine{to{left:100%}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* -------- RESPONSIVE -------- */
+@media(max-width:900px){
+  .about-grid,.admissions-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .stat-item{border-right:none;border-bottom:1px solid rgba(201,168,76,.12)}
+  .stat-item:last-child{border-bottom:none}
+}
+@media(max-width:600px){
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:4rem 1.2rem}
+  table{font-size:.75rem}
+  th,td{padding:.7rem .8rem}
+  .table-header{flex-direction:column;align-items:flex-start}
+  .table-search{width:100%}
+}
+/* Toast notification */
+.toast{position:fixed;top:90px;right:2rem;background:var(--gold);color:var(--black);padding:1rem 1.5rem;border-radius:2px;font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:.1em;z-index:2000;transform:translateX(120%);transition:transform .4s;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.toast.show{transform:translateX(0)}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Enquiry Submitted! We'll contact you soon.</div>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/917218777084" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us" title="WhatsApp Us">
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" role="img">
+    <path fill="#FFFFFF" d="M16.02 4.5C9.63 4.5 4.44 9.67 4.44 16.05c0 2.03.53 3.99 1.54 5.73L4 28l6.36-1.67a11.47 11.47 0 0 0 5.66 1.45h.01c6.39 0 11.58-5.17 11.58-11.56C27.61 9.67 22.41 4.5 16.02 4.5Zm0 21.1h-.01c-1.8 0-3.56-.48-5.08-1.37l-.36-.21-3.77.99 1.01-3.67-.23-.38a9.64 9.64 0 1 1 8.44 4.64Zm5.45-7.4c-.29-.15-1.74-.86-2.01-.96-.27-.1-.46-.15-.65.15-.19.29-.74.96-.91 1.15-.17.19-.33.22-.62.07-.29-.15-1.24-.46-2.36-1.48-.87-.78-1.45-1.74-1.62-2.04-.17-.29-.02-.45.12-.6.12-.12.27-.34.41-.51.14-.17.19-.29.29-.49.1-.2.05-.37-.02-.51-.07-.15-.65-1.57-.89-2.15-.23-.55-.47-.47-.64-.48h-.55c-.19 0-.52.07-.79.36-.27.29-1.04 1-1.04 2.44 0 1.44 1.06 2.84 1.2 3.04.14.19 2.06 3.12 4.99 4.38.7.3 1.25.48 1.67.61.7.23 1.33.2 1.83.12.56-.08 1.69-.69 1.93-1.37.24-.67.24-1.25.17-1.37-.07-.12-.26-.2-.55-.35Z"/>
+  </svg>
+</a>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="nav-logo-icon">V</div>
+      <div>
+        <div class="nav-logo-text">VINAYAKA</div>
+        <div style="font-size:.6rem;letter-spacing:.25em;color:var(--text-muted);font-family:'Raleway',sans-serif">INSTITUTION</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#features">Why Us</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#admissions">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="#admissions">Enroll Now</a>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#courses" onclick="toggleMenu()">Courses</a>
+  <a href="#features" onclick="toggleMenu()">Why Us</a>
+  <a href="#results" onclick="toggleMenu()">Results</a>
+  <a href="#admissions" onclick="toggleMenu()">Enroll Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <p class="hero-mantra">॥ श्री गणेशाय नमः ॥</p>
+    <div class="hero-logo-ring"><span class="hero-v">V</span></div>
+    <h1 class="hero-title">VINAYAKA</h1>
+    <p class="hero-sub">Institution</p>
+    <p class="hero-tagline">Educate &nbsp;•&nbsp; Empower &nbsp;•&nbsp; Excel</p>
+    <p class="hero-hindi">शिक्षा ही सफलता का मार्ग है</p>
+    <div class="hero-dots">
+      <span></span><div class="hero-dot"></div><span></span>
+    </div>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#admissions">Admissions Open</a>
+      <a class="btn-outline" href="#courses">View Courses</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span><div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- NOTICE BAND -->
+<div class="notice-band">
+  <div class="notice-track" id="ticker">
+    <span>🎉 Admissions Open – Limited Seats Available</span>
+    <span>🏆 100% Passing Result Every Year</span>
+    <span>📞 Contact: 7218777084</span>
+    <span>⏰ Timings: 12:00 PM – 09:00 PM</span>
+    <span>✨ Expert Faculty Certified by Google, Microsoft & IBM</span>
+    <span>🎉 Admissions Open – Limited Seats Available</span>
+    <span>🏆 100% Passing Result Every Year</span>
+    <span>📞 Contact: 7218777084</span>
+    <span>⏰ Timings: 12:00 PM – 09:00 PM</span>
+    <span>✨ Expert Faculty Certified by Google, Microsoft & IBM</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <span class="stat-num" data-target="100">0</span>
+      <span class="stat-label">% Pass Rate</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="500">0</span>
+      <span class="stat-label">Students Taught</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="6">0</span>
+      <span class="stat-label">Courses Offered</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="3">0</span>
+      <span class="stat-label">Certifications</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="9">0</span>
+      <span class="stat-label">Hours / Day</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-inner">
+    <div class="about-grid">
+      <div>
+        <span class="sec-label">Who We Are</span>
+        <h2 class="sec-title">Building <span>Futures</span>,<br/>One Student at a Time</h2>
+        <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+        <p class="about-body">Vinayaka Institution is a premier coaching centre in Shahad, Ambernath, dedicated to nurturing young minds from Nursery right through to NEET preparation. Founded on the blessings of Lord Ganesha — the deity of wisdom and new beginnings — we combine rigorous academics with personal mentorship.</p>
+        <p class="about-body">Our motto, <em>"शिक्षा ही सफलता का मार्ग है"</em> (Education is the path to success), drives everything we do. With faculty certified by Google, Microsoft and IBM, we bring world-class teaching to your neighbourhood.</p>
+        <div class="about-pillars">
+          <div class="pillar">
+            <span class="pillar-icon">🎯</span>
+            <div class="pillar-text">
+              <h4>Personalised Attention</h4>
+              <p>Small batch sizes ensure every student gets individual focus and doubt resolution.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon">📚</span>
+            <div class="pillar-text">
+              <h4>Concept-Based Learning</h4>
+              <p>We build foundations, not just rote answers, preparing students for life beyond exams.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon">📝</span>
+            <div class="pillar-text">
+              <h4>Regular Test Series</h4>
+              <p>Scheduled assessments track progress and build exam temperament consistently.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="about-card reveal">
+          <span class="about-since">Established</span>
+          <span class="about-years">VI</span>
+          <span class="about-years-sub">Years of Excellence</span>
+          <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+          <div class="cert-logos">
+            <div class="cert-row">
+              <span style="font-size:1.4rem;margin-right:.7rem">🔵</span>
+              <span class="cert-name">Google</span>
+              <span class="cert-badge">CERTIFIED EDUCATOR</span>
+            </div>
+            <div class="cert-row">
+              <span style="font-size:1.4rem;margin-right:.7rem">🟩</span>
+              <span class="cert-name">Microsoft</span>
+              <span class="cert-badge">CERTIFIED EDUCATOR</span>
+            </div>
+            <div class="cert-row">
+              <span style="font-size:1.4rem;margin-right:.7rem">🔷</span>
+              <span class="cert-name">IBM</span>
+              <span class="cert-badge">CERTIFIED PROFESSIONAL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="sec-inner">
+    <span class="sec-label">What We Teach</span>
+    <h2 class="sec-title">Courses <span>We Offer</span></h2>
+    <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+    <div class="courses-grid">
+      <div class="course-card reveal">
+        <div class="course-header">
+          <span class="course-icon">📖</span>
+          <div class="course-name">Nursery to 10th Grade</div>
+          <div class="course-grade">All Boards</div>
+        </div>
+        <div class="course-body">
+          <div class="course-boards">
+            <span class="board-tag">SSC</span>
+            <span class="board-tag">CBSE</span>
+            <span class="board-tag">ICSE</span>
+          </div>
+          <ul class="course-subjects">
+            <li>Complete syllabus coverage</li>
+            <li>Mathematics & Science focus</li>
+            <li>English Language enrichment</li>
+            <li>Regular test & assessment</li>
+          </ul>
+        </div>
+      </div>
+      <div class="course-card reveal">
+        <div class="course-header">
+          <span class="course-icon">🎓</span>
+          <div class="course-name">11th & 12th Science</div>
+          <div class="course-grade">Junior College Level</div>
+        </div>
+        <div class="course-body">
+          <div class="course-boards">
+            <span class="board-tag">HSC</span>
+            <span class="board-tag">CBSE</span>
+          </div>
+          <ul class="course-subjects">
+            <li>Physics</li>
+            <li>Chemistry</li>
+            <li>Mathematics</li>
+            <li>Biology</li>
+          </ul>
+        </div>
+      </div>
+      <div class="course-card reveal">
+        <div class="course-header">
+          <span class="course-icon">🩺</span>
+          <div class="course-name">NEET Preparation</div>
+          <div class="course-grade">Medical Entrance Coaching</div>
+        </div>
+        <div class="course-body">
+          <div class="course-boards">
+            <span class="board-tag">NEET UG</span>
+          </div>
+          <ul class="course-subjects">
+            <li>Physics – full syllabus</li>
+            <li>Chemistry – organic & inorganic</li>
+            <li>Biology – Botany & Zoology</li>
+            <li>Mock tests & analysis</li>
+          </ul>
+        </div>
+      </div>
+      <div class="course-card reveal">
+        <div class="course-header">
+          <span class="course-icon">💬</span>
+          <div class="course-name">Spoken English</div>
+          <div class="course-grade">Communication Skills</div>
+        </div>
+        <div class="course-body">
+          <div class="course-boards">
+            <span class="board-tag">All Ages</span>
+          </div>
+          <ul class="course-subjects">
+            <li>Grammar & vocabulary</li>
+            <li>Confident speaking</li>
+            <li>Reading comprehension</li>
+            <li>Interview preparation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="sec-inner">
+    <span class="sec-label">Why Choose Us</span>
+    <h2 class="sec-title">The Vinayaka <span>Advantage</span></h2>
+    <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+    <div class="features-grid">
+      <div class="feat-card reveal">
+        <span class="feat-icon">👨‍🏫</span>
+        <div class="feat-title">Expert Faculty</div>
+        <p class="feat-desc">Certified educators with deep subject mastery and years of coaching experience, available even after class for doubt solving.</p>
+      </div>
+      <div class="feat-card reveal">
+        <span class="feat-icon">🎯</span>
+        <div class="feat-title">Personal Attention</div>
+        <p class="feat-desc">Limited batch sizes guarantee that no student is left behind. Individual progress tracking and tailored guidance.</p>
+      </div>
+      <div class="feat-card reveal">
+        <span class="feat-icon">🧠</span>
+        <div class="feat-title">Concept-Based Learning</div>
+        <p class="feat-desc">We go beyond textbooks — building logical thinking and deep understanding so students excel in any question format.</p>
+      </div>
+      <div class="feat-card reveal">
+        <span class="feat-icon">📋</span>
+        <div class="feat-title">Regular Test Series</div>
+        <p class="feat-desc">Scheduled tests throughout the year with detailed performance analysis, ranking and parent feedback.</p>
+      </div>
+      <div class="feat-card reveal">
+        <span class="feat-icon">🏆</span>
+        <div class="feat-title">100% Pass Rate</div>
+        <p class="feat-desc">Consistent track record of all students passing their board exams. Many students securing top ranks in their schools.</p>
+      </div>
+      <div class="feat-card reveal">
+        <span class="feat-icon">🕐</span>
+        <div class="feat-title">Flexible Timings</div>
+        <p class="feat-desc">Classes from 12:00 PM to 9:00 PM accommodate school schedules, giving students ample time to rest and revise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="sec-inner">
+    <span class="sec-label">Faculty Credentials</span>
+    <h2 class="sec-title">Our Faculty Is <span>Certified By</span></h2>
+    <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+    <div class="cert-grid">
+      <div class="cert-card reveal">
+        <div class="cert-logo-text">🔵</div>
+        <div class="cert-org">Google</div>
+        <div class="cert-title">Certified Educator</div>
+        <p style="font-size:.78rem;color:var(--text-muted);margin-top:.8rem;line-height:1.6">Recognised expertise in leveraging Google tools for innovative, outcome-driven classroom instruction.</p>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-logo-text">🟩</div>
+        <div class="cert-org">Microsoft</div>
+        <div class="cert-title">Certified Educator</div>
+        <p style="font-size:.78rem;color:var(--text-muted);margin-top:.8rem;line-height:1.6">Validated skills in digital education methodologies using Microsoft's global educator certification programme.</p>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-logo-text">🔷</div>
+        <div class="cert-org">IBM</div>
+        <div class="cert-title">Certified Professional</div>
+        <p style="font-size:.78rem;color:var(--text-muted);margin-top:.8rem;line-height:1.6">Professional certification from IBM demonstrating analytical thinking and technology-integrated pedagogy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="sec-inner">
+    <span class="sec-label">Our Track Record</span>
+    <h2 class="sec-title">Results That <span>Speak For Themselves</span></h2>
+    <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+    <div class="results-hero reveal">
+      <span class="results-big">100%</span>
+      <span class="results-label">Passing Result Every Year</span>
+      <p class="results-sub" style="margin-top:.8rem;color:var(--text-muted);font-size:.85rem">Students consistently securing top ranks in their respective schools &amp; boards</p>
+    </div>
+    <!-- STUDENT DATA TABLE -->
+    <div class="table-section">
+      <div class="table-header">
+        <span class="table-title">🏅 Student Results — 2024–25</span>
+        <input class="table-search" type="text" placeholder="Search student…" id="searchInput" oninput="filterTable()"/>
+      </div>
+      <div style="overflow-x:auto">
+        <table id="studentTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Student Name</th>
+              <th>Class / Grade</th>
+              <th>Board</th>
+              <th>Percentage</th>
+              <th>Rank</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div class="table-footer" id="tableFooter">Showing all students</div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSIONS / CONTACT -->
+<section id="admissions">
+  <div class="sec-inner">
+    <span class="sec-label">Join Us</span>
+    <h2 class="sec-title">Admissions <span>Open</span></h2>
+    <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+    <div class="admissions-grid">
+      <div class="admission-form reveal">
+        <h3 style="font-family:'Cinzel',serif;font-size:1rem;color:var(--cream);letter-spacing:.1em;margin-bottom:1.5rem">Enquiry Form</h3>
+        <div class="form-row">
+          <label class="form-label">Student Name</label>
+          <input class="form-input" type="text" placeholder="Full Name" id="f-name"/>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Parent / Guardian Name</label>
+          <input class="form-input" type="text" placeholder="Parent Name" id="f-parent"/>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Mobile Number</label>
+          <input class="form-input" type="tel" placeholder="+91 00000 00000" id="f-phone"/>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Course Interested In</label>
+          <select class="form-input" id="f-course">
+            <option value="">-- Select Course --</option>
+            <option>Nursery to 10th (SSC / CBSE / ICSE)</option>
+            <option>11th & 12th Science</option>
+            <option>NEET Preparation</option>
+            <option>Spoken English</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Message (Optional)</label>
+          <textarea class="form-input" rows="3" placeholder="Any questions or special requirements…" id="f-msg" style="resize:vertical"></textarea>
+        </div>
+        <button class="form-btn" onclick="submitForm()">Submit Enquiry ✦</button>
+      </div>
+      <div class="contact-info">
+        <div style="margin-bottom:1rem">
+          <div class="open-badge">
+            🎓 ADMISSIONS OPEN
+            <span class="limited">Limited Seats • Enroll Now</span>
+          </div>
+        </div>
+        <div class="info-item reveal">
+          <div class="info-icon">📞</div>
+          <div class="info-content">
+            <h4>Call / WhatsApp</h4>
+            <p><a href="tel:+917218777084">+91 7218777084</a></p>
+          </div>
+        </div>
+        <div class="info-item reveal">
+          <div class="info-icon">⏰</div>
+          <div class="info-content">
+            <h4>Class Timings</h4>
+            <p>12:00 PM to 09:00 PM<br/><span style="font-size:.75rem;color:var(--text-muted)">Monday to Saturday</span></p>
+          </div>
+        </div>
+        <div class="info-item reveal">
+          <div class="info-icon">📍</div>
+          <div class="info-content">
+            <h4>Location</h4>
+            <p>Flat No. 1504, Crosstown D Wing Ajmera,<br/>Behind KDMC Bus Depo,<br/>Near Shahad Station – 421001</p>
+            <p style="margin-top:.4rem;font-size:.75rem;color:var(--gold)">➤ Class is inside the flat</p>
+          </div>
+        </div>
+        <div class="info-item reveal">
+          <div class="info-icon">🕌</div>
+          <div class="info-content">
+            <h4>Philosophy</h4>
+            <p style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:var(--gold)">संकल्प • समर्पण • सफलता</p>
+            <p style="font-size:.75rem;margin-top:.2rem;color:var(--text-muted)">Resolve • Dedication • Success</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>VINAYAKA INSTITUTION</h3>
+        <p class="footer-tagline">॥ श्री गणेशाय नमः ॥</p>
+        <p>A premier coaching centre near Shahad Station dedicated to shaping futures through quality education, personal mentorship, and values-driven learning.<br/><br/>
+        <em style="color:var(--gold);font-size:.82rem">Educate • Empower • Excel</em></p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#features">Why Vinayaka</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Courses</h4>
+        <ul>
+          <li><a href="#courses">Nursery – 10th</a></li>
+          <li><a href="#courses">11th & 12th Science</a></li>
+          <li><a href="#courses">NEET Coaching</a></li>
+          <li><a href="#courses">Spoken English</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Vinayaka Institution. All rights reserved.</p>
+      <span class="footer-mottos">संकल्प • समर्पण • सफलता</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const API_BASE_URL = (window.API_BASE_URL || '').replace(/\/$/, '');
+
+// ---- DEMO STUDENT DATA ----
+const students = [
+  {name:"Aditya Sharma",grade:"10th SSC",board:"SSC",pct:92,rank:"School Topper",status:"Distinction"},
+  {name:"Priya Patil",grade:"10th CBSE",board:"CBSE",pct:89,rank:"2nd in School",status:"Distinction"},
+  {name:"Rohan Mehta",grade:"12th Science",board:"HSC",pct:87,rank:"School Rank 3",status:"First Class"},
+  {name:"Sneha Kulkarni",grade:"NEET 2025",board:"NTA",pct:91,rank:"AIR 4820",status:"Qualified"},
+  {name:"Yash Desai",grade:"10th ICSE",board:"ICSE",pct:94,rank:"School Topper",status:"Distinction"},
+  {name:"Kavya Nair",grade:"12th Science",board:"HSC",pct:85,rank:"School Rank 5",status:"First Class"},
+  {name:"Arjun Rao",grade:"9th CBSE",board:"CBSE",pct:90,rank:"Class Topper",status:"Distinction"},
+  {name:"Tanvi Joshi",grade:"11th Science",board:"HSC",pct:88,rank:"School Rank 2",status:"First Class"},
+  {name:"Mihir Sawant",grade:"NEET 2025",board:"NTA",pct:78,rank:"AIR 12400",status:"Qualified"},
+  {name:"Ananya Gupta",grade:"10th SSC",board:"SSC",pct:95,rank:"District Rank 7",status:"Distinction"},
+  {name:"Rahul Shinde",grade:"8th SSC",board:"SSC",pct:82,rank:"School Rank 1",status:"First Class"},
+  {name:"Deepika Tiwari",grade:"12th Science",board:"CBSE",pct:91,rank:"School Topper",status:"Distinction"},
+];
+
+function statusBadge(s){
+  if(s==="Distinction") return `<span class="badge badge-gold">Distinction</span>`;
+  if(s==="Qualified") return `<span class="badge badge-green">Qualified</span>`;
+  return `<span class="badge badge-blue">First Class</span>`;
+}
+
+function renderTable(data){
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = data.map((s,i)=>`
+    <tr>
+      <td style="color:var(--text-muted)">${i+1}</td>
+      <td style="font-weight:500;color:var(--cream)">${s.name}</td>
+      <td>${s.grade}</td>
+      <td><span class="badge" style="background:rgba(201,168,76,.08);color:var(--gold);border:1px solid rgba(201,168,76,.2)">${s.board}</span></td>
+      <td style="color:var(--gold);font-weight:600">${s.pct}%</td>
+      <td style="font-size:.78rem;color:var(--cream2)">${s.rank}</td>
+      <td>${statusBadge(s.status)}</td>
+    </tr>`).join('');
+  document.getElementById('tableFooter').textContent = `Showing ${data.length} of ${students.length} students`;
+}
+
+function filterTable(){
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = students.filter(s=>
+    s.name.toLowerCase().includes(q)||
+    s.grade.toLowerCase().includes(q)||
+    s.board.toLowerCase().includes(q)||
+    s.status.toLowerCase().includes(q)
+  );
+  renderTable(filtered);
+}
+
+renderTable(students);
+
+// ---- COUNTER ANIMATION ----
+function animateCounters(){
+  document.querySelectorAll('[data-target]').forEach(el=>{
+    const target = +el.dataset.target;
+    let current = 0;
+    const step = Math.ceil(target/50);
+    const timer = setInterval(()=>{
+      current = Math.min(current+step,target);
+      el.textContent = current+(el.nextElementSibling.textContent.includes('%')?'':'');
+      if(current>=target) clearInterval(timer);
+    },30);
+  });
+}
+let counted = false;
+const statsBar = document.querySelector('.stats-bar');
+
+// ---- INTERSECTION OBSERVER ----
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      if(e.target===statsBar && !counted){counted=true;animateCounters();}
+    }
+  });
+},{threshold:0.15});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+observer.observe(statsBar);
+
+// ---- NAVBAR SCROLL ----
+window.addEventListener('scroll',()=>{
+  const nav = document.getElementById('navbar');
+  nav.style.background = window.scrollY>60?'rgba(6,6,8,.98)':'rgba(6,6,8,.92)';
+});
+
+// ---- HAMBURGER ----
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+function showToast(message, isError = false) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.style.background = isError ? 'var(--gold-dark)' : 'var(--gold)';
+  toast.classList.add('show');
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 3500);
+}
+
+// ---- FORM SUBMIT ----
+async function submitForm(){
+  const name = document.getElementById('f-name').value.trim();
+  const parent = document.getElementById('f-parent').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const course = document.getElementById('f-course').value;
+  if(!name||!phone||!course){
+    showToast('Please fill in Name, Phone and select a Course.', true);
+    return;
+  }
+
+  const message = document.getElementById('f-msg').value.trim();
+  const submitButton = document.querySelector('.form-btn');
+  const originalText = submitButton.textContent;
+  submitButton.disabled = true;
+  submitButton.textContent = 'Submitting...';
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/enquiry`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, parent, phone, course, message })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || 'Unable to submit enquiry');
+    }
+
+    showToast("✓ Enquiry Submitted! We'll contact you soon.");
+    document.getElementById('f-name').value='';
+    document.getElementById('f-parent').value='';
+    document.getElementById('f-phone').value='';
+    document.getElementById('f-course').value='';
+    document.getElementById('f-msg').value='';
+  } catch (error) {
+    showToast(error.message || 'Submission failed. Please try again.', true);
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = originalText;
+  }
+}
+</script>
+</body>
+</html>
