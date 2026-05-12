@@ -45,6 +45,7 @@ ENQUIRY_TO_EMAIL=lovespapa121@gmail.com
 RESEND_API_KEY=your_real_resend_api_key
 RESEND_FROM_EMAIL=Vinayaka Institution <onboarding@resend.dev>
 MAIL_REPLY_TO=lovespapa121@gmail.com
+FRONTEND_ORIGIN=https://your-vercel-app.vercel.app
 ```
 
 ### After deploy
@@ -72,6 +73,10 @@ window.API_BASE_URL = "https://your-render-backend-url";
 ```
 
 Use the exact Render service URL from step 2.
+
+### CORS note
+
+If you set `FRONTEND_ORIGIN` on Render, use your exact Vercel URL. If you leave it unset, the backend allows requests from any origin.
 
 ### If you prefer to keep it editable after deployment
 
