@@ -152,29 +152,52 @@ section{padding:6rem 2rem}
 .cert-org{font-family:'Cinzel',serif;font-size:1.3rem;color:var(--cream);margin-bottom:.4rem;font-weight:500}
 .cert-title{font-size:.78rem;color:var(--gold);letter-spacing:.2em;text-transform:uppercase}
 
-/* -------- RESULTS -------- */
-#results{background:var(--section-bg)}
-.results-hero{background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(201,168,76,.04));border:1px solid rgba(201,168,76,.25);border-radius:2px;padding:3rem;text-align:center;margin-bottom:3rem;position:relative;overflow:hidden}
-.results-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.results-big{font-family:'Cinzel',serif;font-size:clamp(3rem,8vw,6rem);color:var(--gold);font-weight:700;line-height:1;display:block}
-.results-label{font-family:'Raleway',sans-serif;font-size:1rem;letter-spacing:.25em;color:var(--cream2);text-transform:uppercase;margin-top:.5rem;display:block}
-.results-sub{font-size:.82rem;color:var(--text-muted);margin-top:.5rem}
-.table-section{background:var(--card-bg);border:1px solid rgba(201,168,76,.15);border-radius:2px;overflow:hidden}
-.table-header{padding:1.5rem 2rem;border-bottom:1px solid rgba(201,168,76,.12);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-.table-title{font-family:'Cinzel',serif;font-size:1rem;color:var(--cream);letter-spacing:.08em}
-.table-search{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.15);color:var(--cream);padding:.5rem 1rem;border-radius:2px;font-size:.82rem;font-family:'Raleway',sans-serif;outline:none;width:200px}
-.table-search:focus{border-color:rgba(201,168,76,.4)}
-.table-search::placeholder{color:var(--text-muted)}
-table{width:100%;border-collapse:collapse;font-size:.82rem}
-thead{background:rgba(201,168,76,.08)}
-th{padding:1rem 1.5rem;text-align:left;font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.15em;color:var(--gold);font-weight:500;border-bottom:1px solid rgba(201,168,76,.12)}
-td{padding:.9rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.04);color:var(--cream2)}
-tr:hover td{background:rgba(201,168,76,.04)}
-.badge{display:inline-block;padding:.25rem .75rem;border-radius:2px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
-.badge-gold{background:rgba(201,168,76,.15);color:var(--gold);border:1px solid rgba(201,168,76,.3)}
-.badge-green{background:rgba(40,180,100,.1);color:#60d890;border:1px solid rgba(40,180,100,.25)}
-.badge-blue{background:rgba(60,130,220,.1);color:#78b4f8;border:1px solid rgba(60,130,220,.25)}
-.table-footer{padding:1rem 1.5rem;border-top:1px solid rgba(201,168,76,.08);color:var(--text-muted);font-size:.78rem;text-align:right}
+/* -------- CAMPUS TOUR -------- */
+#campus-tour{background:linear-gradient(180deg,#0b0b10,var(--section-bg))}
+.tour-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:stretch}
+.tour-video-card{background:var(--card-bg);border:1px solid rgba(201,168,76,.18);border-radius:2px;padding:1rem;position:relative;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.tour-video-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.tour-video-frame{position:relative;aspect-ratio:16/9;border-radius:2px;overflow:hidden;background:
+  radial-gradient(circle at 20% 20%, rgba(201,168,76,.16), transparent 32%),
+  linear-gradient(135deg, rgba(255,255,255,.04), rgba(255,255,255,.01)),
+  linear-gradient(180deg, rgba(6,6,8,.82), rgba(6,6,8,.96));
+  border:1px solid rgba(201,168,76,.16)}
+.tour-video-frame video,.tour-video-frame iframe{width:100%;height:100%;display:block;object-fit:cover;border:0;background:#000}
+.tour-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;color:var(--cream2);background:linear-gradient(180deg,rgba(6,6,8,.25),rgba(6,6,8,.7))}
+.tour-placeholder strong{font-family:'Cinzel',serif;font-size:1.1rem;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:.5rem}
+.tour-placeholder span{font-size:.84rem;line-height:1.7;max-width:28rem;color:var(--text-muted)}
+.tour-overlay-pill{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.2rem;padding:.45rem .9rem;border:1px solid rgba(201,168,76,.2);background:rgba(201,168,76,.08);color:var(--gold);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+.tour-copy{background:linear-gradient(135deg,rgba(201,168,76,.1),rgba(201,168,76,.03));border:1px solid rgba(201,168,76,.18);border-radius:2px;padding:2.2rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem}
+.tour-copy p{font-size:.92rem;line-height:1.85;color:var(--text-muted)}
+.tour-points{list-style:none;display:flex;flex-direction:column;gap:.9rem}
+.tour-points li{display:flex;gap:.8rem;align-items:flex-start;font-size:.86rem;line-height:1.7;color:var(--cream2)}
+.tour-points li span{color:var(--gold);font-size:.95rem;line-height:1.7;flex-shrink:0}
+.tour-note{padding:1rem 1.1rem;border:1px solid rgba(201,168,76,.16);background:rgba(6,6,8,.4);border-radius:2px}
+.tour-note strong{display:block;font-family:'Cinzel',serif;font-size:.82rem;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.35rem}
+.tour-note span{font-size:.8rem;color:var(--text-muted);line-height:1.6}
+
+/* -------- STUDENT LIFE -------- */
+#student-life{background:linear-gradient(180deg,var(--section-bg),#0b0b10)}
+.student-life-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:stretch}
+.student-life-panel{background:var(--card-bg);border:1px solid rgba(201,168,76,.16);border-radius:2px;padding:2.2rem;position:relative;overflow:hidden}
+.student-life-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.student-life-panel p{font-size:.92rem;line-height:1.8;color:var(--text-muted)}
+.student-life-grid-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.6rem}
+.life-card{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.12);border-radius:2px;padding:1.2rem;transition:all .3s}
+.life-card:hover{transform:translateY(-2px);border-color:rgba(201,168,76,.32);background:rgba(201,168,76,.04)}
+.life-card h4{font-family:'Cinzel',serif;font-size:.92rem;color:var(--cream);letter-spacing:.06em;margin-bottom:.45rem}
+.life-card p{font-size:.8rem;line-height:1.7;color:var(--text-muted)}
+.life-summary{background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(201,168,76,.03));border:1px solid rgba(201,168,76,.22);border-radius:2px;padding:2rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;position:relative;overflow:hidden}
+.life-summary::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(201,168,76,.1),transparent 70%);pointer-events:none}
+.life-summary-head{position:relative;z-index:1}
+.life-summary-kicker{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:.75rem}
+.life-summary h3{font-family:'Cinzel',serif;font-size:1.5rem;color:var(--cream);line-height:1.3;margin-bottom:.8rem}
+.life-summary ul{list-style:none;display:flex;flex-direction:column;gap:.85rem;position:relative;z-index:1}
+.life-summary li{display:flex;gap:.8rem;align-items:flex-start;font-size:.86rem;line-height:1.7;color:var(--cream2)}
+.life-summary li span{color:var(--gold);font-size:.9rem;line-height:1.7;flex-shrink:0}
+.life-callout{position:relative;z-index:1;background:rgba(6,6,8,.55);border:1px solid rgba(201,168,76,.18);border-radius:2px;padding:1rem 1.1rem}
+.life-callout strong{display:block;font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:.35rem}
+.life-callout span{font-size:.8rem;color:var(--text-muted);line-height:1.6}
 
 /* -------- ADMISSIONS -------- */
 #admissions{background:var(--black)}
@@ -229,6 +252,9 @@ footer{background:var(--card-bg);border-top:1px solid rgba(201,168,76,.15);paddi
 
 /* -------- RESPONSIVE -------- */
 @media(max-width:900px){
+  .tour-grid{grid-template-columns:1fr}
+  .student-life-grid{grid-template-columns:1fr}
+  .student-life-grid-list{grid-template-columns:1fr}
   .about-grid,.admissions-grid{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr 1fr}
   .nav-links,.nav-cta{display:none}
@@ -239,10 +265,6 @@ footer{background:var(--card-bg);border-top:1px solid rgba(201,168,76,.15);paddi
 @media(max-width:600px){
   .footer-grid{grid-template-columns:1fr}
   section{padding:4rem 1.2rem}
-  table{font-size:.75rem}
-  th,td{padding:.7rem .8rem}
-  .table-header{flex-direction:column;align-items:flex-start}
-  .table-search{width:100%}
 }
 /* Toast notification */
 .toast{position:fixed;top:90px;right:2rem;background:var(--gold);color:var(--black);padding:1rem 1.5rem;border-radius:2px;font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:.1em;z-index:2000;transform:translateX(120%);transition:transform .4s;box-shadow:0 4px 20px rgba(0,0,0,.4)}
@@ -275,7 +297,7 @@ footer{background:var(--card-bg);border-top:1px solid rgba(201,168,76,.15);paddi
       <li><a href="#about">About</a></li>
       <li><a href="#courses">Courses</a></li>
       <li><a href="#features">Why Us</a></li>
-      <li><a href="#results">Results</a></li>
+      <li><a href="#student-life">Student Life</a></li>
       <li><a href="#admissions">Contact</a></li>
     </ul>
     <a class="nav-cta" href="#admissions">Enroll Now</a>
@@ -288,7 +310,7 @@ footer{background:var(--card-bg);border-top:1px solid rgba(201,168,76,.15);paddi
   <a href="#about" onclick="toggleMenu()">About</a>
   <a href="#courses" onclick="toggleMenu()">Courses</a>
   <a href="#features" onclick="toggleMenu()">Why Us</a>
-  <a href="#results" onclick="toggleMenu()">Results</a>
+  <a href="#student-life" onclick="toggleMenu()">Student Life</a>
   <a href="#admissions" onclick="toggleMenu()">Enroll Now</a>
 </div>
 
@@ -577,40 +599,89 @@ footer{background:var(--card-bg);border-top:1px solid rgba(201,168,76,.15);paddi
   </div>
 </section>
 
-<!-- RESULTS -->
-<section id="results">
+<!-- CAMPUS TOUR -->
+<section id="campus-tour">
   <div class="sec-inner">
-    <span class="sec-label">Our Track Record</span>
-    <h2 class="sec-title">Results That <span>Speak For Themselves</span></h2>
+    <span class="sec-label">Campus Tour</span>
+    <h2 class="sec-title">See the <span>Classroom Culture</span></h2>
     <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
-    <div class="results-hero reveal">
-      <span class="results-big">100%</span>
-      <span class="results-label">Passing Result Every Year</span>
-      <p class="results-sub" style="margin-top:.8rem;color:var(--text-muted);font-size:.85rem">Students consistently securing top ranks in their respective schools &amp; boards</p>
+
+    <div class="tour-grid">
+      <div class="tour-video-card reveal">
+        <div class="tour-video-frame">
+          <video controls playsinline preload="metadata" aria-label="Vinayaka Institution campus tour video">
+            <source src="video.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="tour-overlay-pill" style="margin-top:1rem">Campus tour video</div>
+      </div>
+
+      <aside class="tour-copy reveal">
+        <div>
+          <span class="sec-label" style="margin-bottom:.7rem">Why this works</span>
+          <p>People trust what they can see. A short video of the classroom, teachers, board work, and student interaction makes the school feel real, active, and transparent.</p>
+        </div>
+        <ul class="tour-points">
+          <li><span>01</span> Place the video here, after certifications, so it feels like proof of quality.</li>
+          <li><span>02</span> Use a 30 to 60 second clip with students, classroom teaching, or a quick campus tour.</li>
+          <li><span>03</span> Keep the tone natural and honest rather than heavily promotional.</li>
+        </ul>
+        <div class="tour-note">
+          <strong>Recommended video type</strong>
+          <span>Use a horizontal MP4 or YouTube embed with clean audio and bright indoor lighting.</span>
+        </div>
+      </aside>
     </div>
-    <!-- STUDENT DATA TABLE -->
-    <div class="table-section">
-      <div class="table-header">
-        <span class="table-title">🏅 Student Results — 2024–25</span>
-        <input class="table-search" type="text" placeholder="Search student…" id="searchInput" oninput="filterTable()"/>
+  </div>
+</section>
+
+<!-- STUDENT LIFE -->
+<section id="student-life">
+  <div class="sec-inner">
+    <span class="sec-label">Student Experience</span>
+    <h2 class="sec-title">A Learning Space Built for <span>Growth</span></h2>
+    <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+    <div class="student-life-grid">
+      <div class="student-life-panel reveal">
+        <p>Vinayaka Institution is designed to feel focused, calm, and encouraging. Instead of displaying results here, this section highlights the environment students step into every day: structured teaching, regular practice, and personal attention from faculty.</p>
+
+        <div class="student-life-grid-list">
+          <div class="life-card">
+            <h4>Small Batches</h4>
+            <p>Each learner gets direct attention, faster doubt clearing, and a pace that matches their needs.</p>
+          </div>
+          <div class="life-card">
+            <h4>Weekly Assessments</h4>
+            <p>Tests are used to track progress, strengthen recall, and build exam readiness step by step.</p>
+          </div>
+          <div class="life-card">
+            <h4>Parent Coordination</h4>
+            <p>We keep families informed so students get support at the centre and at home.</p>
+          </div>
+          <div class="life-card">
+            <h4>Confidence Building</h4>
+            <p>Through revision, speaking practice, and mentoring, students grow steadily in self-belief.</p>
+          </div>
+        </div>
       </div>
-      <div style="overflow-x:auto">
-        <table id="studentTable">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Student Name</th>
-              <th>Class / Grade</th>
-              <th>Board</th>
-              <th>Percentage</th>
-              <th>Rank</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody"></tbody>
-        </table>
-      </div>
-      <div class="table-footer" id="tableFooter">Showing all students</div>
+
+      <aside class="life-summary reveal">
+        <div class="life-summary-head">
+          <span class="life-summary-kicker">What students get</span>
+          <h3>Discipline, attention, and consistent support across every course.</h3>
+        </div>
+        <ul>
+          <li><span>01</span> Concept-first classroom teaching with clear explanations and guided practice.</li>
+          <li><span>02</span> Regular revision cycles so topics stay fresh before exams and unit tests.</li>
+          <li><span>03</span> A mentoring environment that helps learners stay focused and motivated.</li>
+        </ul>
+        <div class="life-callout">
+          <strong>Admissions Open</strong>
+          <span>Limited seats are available across school, junior college, and NEET batches.</span>
+        </div>
+      </aside>
     </div>
   </div>
 </section>
@@ -710,7 +781,7 @@ footer{background:var(--card-bg);border-top:1px solid rgba(201,168,76,.15);paddi
           <li><a href="#about">About Us</a></li>
           <li><a href="#courses">Courses</a></li>
           <li><a href="#features">Why Vinayaka</a></li>
-          <li><a href="#results">Results</a></li>
+          <li><a href="#student-life">Student Life</a></li>
           <li><a href="#admissions">Admissions</a></li>
         </ul>
       </div>
@@ -733,56 +804,6 @@ footer{background:var(--card-bg);border-top:1px solid rgba(201,168,76,.15);paddi
 
 <script>
 const API_BASE_URL = (window.API_BASE_URL || '').replace(/\/$/, '');
-
-// ---- DEMO STUDENT DATA ----
-const students = [
-  {name:"Aditya Sharma",grade:"10th SSC",board:"SSC",pct:92,rank:"School Topper",status:"Distinction"},
-  {name:"Priya Patil",grade:"10th CBSE",board:"CBSE",pct:89,rank:"2nd in School",status:"Distinction"},
-  {name:"Rohan Mehta",grade:"12th Science",board:"HSC",pct:87,rank:"School Rank 3",status:"First Class"},
-  {name:"Sneha Kulkarni",grade:"NEET 2025",board:"NTA",pct:91,rank:"AIR 4820",status:"Qualified"},
-  {name:"Yash Desai",grade:"10th ICSE",board:"ICSE",pct:94,rank:"School Topper",status:"Distinction"},
-  {name:"Kavya Nair",grade:"12th Science",board:"HSC",pct:85,rank:"School Rank 5",status:"First Class"},
-  {name:"Arjun Rao",grade:"9th CBSE",board:"CBSE",pct:90,rank:"Class Topper",status:"Distinction"},
-  {name:"Tanvi Joshi",grade:"11th Science",board:"HSC",pct:88,rank:"School Rank 2",status:"First Class"},
-  {name:"Mihir Sawant",grade:"NEET 2025",board:"NTA",pct:78,rank:"AIR 12400",status:"Qualified"},
-  {name:"Ananya Gupta",grade:"10th SSC",board:"SSC",pct:95,rank:"District Rank 7",status:"Distinction"},
-  {name:"Rahul Shinde",grade:"8th SSC",board:"SSC",pct:82,rank:"School Rank 1",status:"First Class"},
-  {name:"Deepika Tiwari",grade:"12th Science",board:"CBSE",pct:91,rank:"School Topper",status:"Distinction"},
-];
-
-function statusBadge(s){
-  if(s==="Distinction") return `<span class="badge badge-gold">Distinction</span>`;
-  if(s==="Qualified") return `<span class="badge badge-green">Qualified</span>`;
-  return `<span class="badge badge-blue">First Class</span>`;
-}
-
-function renderTable(data){
-  const tbody = document.getElementById('tableBody');
-  tbody.innerHTML = data.map((s,i)=>`
-    <tr>
-      <td style="color:var(--text-muted)">${i+1}</td>
-      <td style="font-weight:500;color:var(--cream)">${s.name}</td>
-      <td>${s.grade}</td>
-      <td><span class="badge" style="background:rgba(201,168,76,.08);color:var(--gold);border:1px solid rgba(201,168,76,.2)">${s.board}</span></td>
-      <td style="color:var(--gold);font-weight:600">${s.pct}%</td>
-      <td style="font-size:.78rem;color:var(--cream2)">${s.rank}</td>
-      <td>${statusBadge(s.status)}</td>
-    </tr>`).join('');
-  document.getElementById('tableFooter').textContent = `Showing ${data.length} of ${students.length} students`;
-}
-
-function filterTable(){
-  const q = document.getElementById('searchInput').value.toLowerCase();
-  const filtered = students.filter(s=>
-    s.name.toLowerCase().includes(q)||
-    s.grade.toLowerCase().includes(q)||
-    s.board.toLowerCase().includes(q)||
-    s.status.toLowerCase().includes(q)
-  );
-  renderTable(filtered);
-}
-
-renderTable(students);
 
 // ---- COUNTER ANIMATION ----
 function animateCounters(){
