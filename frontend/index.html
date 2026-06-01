@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Vinayaka Institution – Educate • Empower • Excel</title>
+<title>Vinayaka Institution</title>
+<link rel="icon" type="image/png" href="./assets/images/favicon.png">
+<link rel="shortcut icon" href="./assets/images/favicon.png">
+<link rel="apple-touch-icon" href="./assets/images/favicon.png">
 <script>
   window.API_BASE_URL = window.API_BASE_URL || 'https://vinayaka-institution.onrender.com';
 </script>
@@ -32,7 +35,9 @@ nav{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(6,6,8,.9
 .nav-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.9rem 2rem}
 .nav-logo{display:flex;align-items:center;gap:.7rem}
 .nav-logo-icon{width:44px;height:44px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold)}
-.nav-logo-img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);display:inline-block}
+.nav-logo-img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);display:inline-block}
+.nav-home-link{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:inherit}
+.nav-home-link:hover{opacity:.95;cursor:pointer}
 .nav-logo-text{font-family:'Cinzel',serif;font-size:1rem;letter-spacing:.12em;color:var(--gold)}
 .nav-links{display:flex;gap:2rem;list-style:none}
 .nav-links a{color:var(--cream2);text-decoration:none;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;transition:color .3s;font-weight:500}
@@ -288,11 +293,13 @@ footer{background:var(--card-bg);border-top:1px solid rgba(201,168,76,.15);paddi
 <nav id="navbar">
   <div class="nav-inner">
     <div class="nav-logo">
-      <img src="assets/images/logo.png" alt="Vinayaka logo" class="nav-logo-img" onerror="this.style.display='none'"/>
-      <div>
-        <div class="nav-logo-text">VINAYAKA</div>
-        <div style="font-size:.6rem;letter-spacing:.25em;color:var(--text-muted);font-family:'Raleway',sans-serif">INSTITUTION</div>
-      </div>
+      <a href="/" class="nav-home-link">
+        <img src="assets/images/logo.jpeg" alt="Vinayaka logo" class="nav-logo-img" onerror="this.style.display='none'"/>
+        <div>
+          <div class="nav-logo-text">VINAYAKA</div>
+          <div style="font-size:.6rem;letter-spacing:.25em;color:var(--text-muted);font-family:'Raleway',sans-serif">INSTITUTION</div>
+        </div>
+      </a>
     </div>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
